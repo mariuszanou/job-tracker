@@ -9,11 +9,16 @@ import {
 } from "../components/modals.js";
 
 function detailRow(label, value) {
+  const valueNode =
+    value instanceof Node
+      ? value
+      : h("span", { className: "detail-row__value", text: value || "—" });
+
   return h(
     "div",
     { className: "detail-row" },
     h("span", { className: "detail-row__label", text: label }),
-    h("span", { className: "detail-row__value", text: value || "—" }),
+    valueNode,
   );
 }
 
@@ -99,6 +104,19 @@ export default function applicationDetailView(state, store) {
     ),
   );
 
+  const linkValue = application.url
+    ? h(
+        "a",
+        {
+          className: "detail-link",
+          href: application.url,
+          target: "_blank",
+          rel: "noopener noreferrer",
+        },
+        application.url,
+      )
+    : "—";
+
   const detailsCard = h(
     "div",
     { className: "detail-card" },
@@ -108,7 +126,9 @@ export default function applicationDetailView(state, store) {
     detailRow("Status", application.status),
     detailRow("Location", application.location),
     detailRow("Applied Date", application.appliedDate),
-    detailRow("Link", application.url || "—"),
+    detailRow("Job Link", linkValue),
+    detailRow("Created", new Date(application.createdAt).toLocaleString()),
+    detailRow("Last Updated", new Date(application.updatedAt).toLocaleString()),
   );
 
   const notesCard = h(

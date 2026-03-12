@@ -28,11 +28,47 @@ const appRoot = document.getElementById("app");
 
 initAppModals();
 
+function getFocusSnapshot() {
+  const active = document.activeElement;
+
+  if (!active) return null;
+
+  const isTextInput =
+    active.tagName === "INPUT" || active.tagName === "TEXTAREA";
+
+  return {
+    id: active.id || null,
+    selectionStart: isTextInput ? active.selectionStart : null,
+    selectionEnd: isTextInput ? active.selectionEnd : null,
+  };
+}
+
+function restoreFocusSnapshot(snapshot) {
+  if (!snapshot || !snapshot.id) return;
+
+  const nextEl = document.getElementById(snapshot.id);
+  if (!nextEl) return;
+
+  nextEl.focus();
+
+  const canSetSelection =
+    typeof snapshot.selectionStart === "number" &&
+    typeof snapshot.selectionEnd === "number" &&
+    typeof nextEl.setSelectionRange === "function";
+
+  if (canSetSelection) {
+    nextEl.setSelectionRange(snapshot.selectionStart, snapshot.selectionEnd);
+  }
+}
+
 function render() {
   const state = store.getState();
+  const focusSnapshot = getFocusSnapshot();
   const nextTree = appView(state, store);
 
   appRoot.replaceChildren(nextTree);
+
+  restoreFocusSnapshot(focusSnapshot);
 }
 
 store.subscribe(() => {

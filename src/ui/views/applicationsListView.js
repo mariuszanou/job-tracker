@@ -2,8 +2,13 @@ import h from "../dom/h.js";
 import {
   selectVisibleApplications,
   selectHasApplications,
+  selectApplicationCountsByStatus,
 } from "../../state/selectors/applications.js";
-import { setFilterQuery, setFilterStatus } from "../../state/actions.js";
+import {
+  setFilterQuery,
+  setFilterStatus,
+  setSort,
+} from "../../state/actions.js";
 import { navigateToApplicationDetail } from "../../app/router.js";
 import appFormModal from "../components/appFormModal.js";
 import { openAppFormModal } from "../components/modals.js";
@@ -12,6 +17,7 @@ function createFiltersBar(state, store) {
   const wrapper = h("div", { className: "filters-bar" });
 
   const searchInput = h("input", {
+    id: "applications-search-input",
     className: "input",
     type: "search",
     placeholder: "Search by company or role...",
@@ -24,6 +30,7 @@ function createFiltersBar(state, store) {
   const statusSelect = h(
     "select",
     {
+      id: "applications-status-filter",
       className: "select",
       onchange: (e) => {
         store.dispatch(setFilterStatus(e.target.value));
@@ -61,6 +68,45 @@ function createFiltersBar(state, store) {
     }),
   );
 
+  const sortKeySelect = h(
+    "select",
+    {
+      id: "applications-sort-key",
+      className: "select",
+      onchange: (e) => {
+        store.dispatch(setSort(e.target.value, state.ui.sort.dir));
+      },
+    },
+    h("option", {
+      value: "updatedAt",
+      text: "Sort: Last Updated",
+      selected: state.ui.sort.key === "updatedAt" ? "selected" : null,
+    }),
+    h("option", {
+      value: "company",
+      text: "Sort: Company",
+      selected: state.ui.sort.key === "company" ? "selected" : null,
+    }),
+    h("option", {
+      value: "status",
+      text: "Sort: Status",
+      selected: state.ui.sort.key === "status" ? "selected" : null,
+    }),
+  );
+
+  const sortDirButton = h(
+    "button",
+    {
+      className: "button",
+      type: "button",
+      onclick: () => {
+        const nextDir = state.ui.sort.dir === "asc" ? "desc" : "asc";
+        store.dispatch(setSort(state.ui.sort.key, nextDir));
+      },
+    },
+    state.ui.sort.dir === "asc" ? "Ascending ↑" : "Descending ↓",
+  );
+
   const addButton = h(
     "button",
     {
@@ -75,7 +121,13 @@ function createFiltersBar(state, store) {
     "Add Application",
   );
 
-  wrapper.append(searchInput, statusSelect, addButton);
+  wrapper.append(
+    searchInput,
+    statusSelect,
+    sortKeySelect,
+    sortDirButton,
+    addButton,
+  );
   return wrapper;
 }
 
@@ -105,9 +157,38 @@ function createApplicationCard(application) {
       { className: "application-card__meta" },
       h("span", { text: application.location || "No location" }),
       h("span", {
+        text: application.appliedDate
+          ? `Applied: ${application.appliedDate}`
+          : "Not yet applied",
+      }),
+      h("span", {
         text: `Updated: ${new Date(application.updatedAt).toLocaleDateString()}`,
       }),
     ),
+  );
+}
+
+function createSummaryBar(state) {
+  const counts = selectApplicationCountsByStatus(state);
+
+  return h(
+    "div",
+    { className: "summary-bar" },
+    h("div", { className: "summary-pill", text: `Total: ${counts.total}` }),
+    h("div", {
+      className: "summary-pill",
+      text: `Wishlist: ${counts.wishlist}`,
+    }),
+    h("div", { className: "summary-pill", text: `Applied: ${counts.applied}` }),
+    h("div", {
+      className: "summary-pill",
+      text: `Interview: ${counts.interview}`,
+    }),
+    h("div", { className: "summary-pill", text: `Offer: ${counts.offer}` }),
+    h("div", {
+      className: "summary-pill",
+      text: `Rejected: ${counts.rejected}`,
+    }),
   );
 }
 
@@ -125,6 +206,7 @@ export default function applicationsListView(state, store) {
   );
 
   const filtersBar = createFiltersBar(state, store);
+  const summaryBar = createSummaryBar(state);
   const applications = selectVisibleApplications(state);
   const hasApplications = selectHasApplications(state);
 
@@ -156,6 +238,6 @@ export default function applicationsListView(state, store) {
     );
   }
 
-  container.append(header, filtersBar, content);
+  container.append(header, summaryBar, filtersBar, content);
   return container;
 }
