@@ -7,6 +7,9 @@ import { hydrateAppState } from "./state/actions.js";
 import { loadState, createDebouncedSaver } from "./app/persist.js";
 import { initRouter } from "./app/router.js";
 
+import appView from "./ui/appView.js";
+import { initAppModals } from "./ui/components/modals.js";
+
 const isDev = true;
 
 const store = createStore(
@@ -21,18 +24,19 @@ if (persistedState) {
 }
 
 const debouncedSave = createDebouncedSaver(300);
+const appRoot = document.getElementById("app");
+
+initAppModals();
 
 function render() {
   const state = store.getState();
+  const nextTree = appView(state, store);
 
-  console.clear();
-  console.log("Current app state:");
-  console.log(state);
+  appRoot.replaceChildren(nextTree);
 }
 
 store.subscribe(() => {
   const state = store.getState();
-
   render();
   debouncedSave(state);
 });
