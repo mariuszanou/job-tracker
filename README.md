@@ -1,10 +1,57 @@
 # Job Application Tracker
 
-A state-driven, single-user job application tracking app built with vanilla JavaScript, semantic HTML, and modern CSS.
+A state-driven job application tracker built with vanilla JavaScript, centralized state management, routing, and reusable UI components.
 
-This project demonstrates application architecture fundamentals: centralized state management, reducers, selectors, routing, persistence, and reusable UI integration.
+This project demonstrates how a real frontend application can be structured without relying on frameworks. It focuses on predictable state updates, clear data flow, and reusable UI architecture.
+
+The application allows a user to track job applications, manage statuses, and review details through a clean single-page interface powered by a custom state store and reducer system.
 
 ---
+
+## Why This Project Exists
+
+Modern frontend frameworks hide many important application fundamentals. This project intentionally removes those abstractions and implements them directly to demonstrate core engineering principles such as:
+
+- centralized application state
+- reducer-based state updates
+- selector-driven rendering
+- route-driven UI views
+- local persistence
+- reusable UI integration
+
+The goal is not to replace frameworks, but to understand the architecture they are built upon.
+
+---
+
+## Core Features
+
+- Add, edit, and delete job applications
+- Filter applications by status
+- Search applications by company or role
+- Sort by company, status, or last updated
+- Dedicated application detail view
+- Local persistence with `localStorage`
+- Accessible forms with validation feedback
+- Modal dialogs and toast notifications powered by **PureUI**
+
+---
+
+## Related Project
+
+This application integrates components from **PureUI**, a small vanilla JavaScript component library built in a separate project.
+
+PureUI provides:
+
+- Modal
+- Toast notifications
+- Dropdown
+- Tabs
+- Tooltip
+- Accordion
+
+PureUI demonstrates reusable component architecture, while the Job Application Tracker demonstrates **application-level architecture**.
+
+Together, these projects show how reusable UI components can power a complete frontend application.
 
 ## Overview
 
