@@ -2,8 +2,8 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Job Application Tracker</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Job Application Tracker — State-Driven Architecture Demo</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -11,54 +11,1053 @@
       href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Syne:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./lib/pureui/styles/reset.css" />
-    <link rel="stylesheet" href="./styles/base.css" />
-    <link rel="stylesheet" href="./styles/app.css" />
 
-    <!-- PureUI -->
+    <style>
+      /* ── Reset & Tokens ──────────────────────────────────────── */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
 
-    <link rel="stylesheet" href="./lib/pureui/components/modal/modal.css" />
-    <link rel="stylesheet" href="./lib/pureui/components/toast/toast.css" />
+      :root {
+        --bg: #0b0c0f;
+        --surface: #13151a;
+        --surface-2: #1c1f28;
+        --border: #272b36;
+        --border-2: #353a47;
+        --accent: #e2ff5a;
+        --accent-dim: rgba(226, 255, 90, 0.12);
+        --accent-glow: rgba(226, 255, 90, 0.25);
+        --text: #eef0f5;
+        --text-2: #878fa8;
+        --text-3: #4e5568;
+        --red: #ff5a5a;
+        --blue: #5aaeff;
+        --green: #1bb626;
+        --orange: #ff8c42;
+        --mono: "DM Mono", monospace;
+        --sans: "Syne", sans-serif;
+        --radius: 0.6rem;
+        --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        background: var(--bg);
+        color: var(--text);
+        font-family: var(--sans);
+        font-size: 1rem;
+        line-height: 1.6;
+        min-height: 100vh;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .page {
+        max-width: 80rem;
+        margin: 0 auto;
+        padding: 0 2rem 8rem;
+      }
+
+      /* ── Header ──────────────────────────────────────────────── */
+      .site-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 2rem 0;
+        border-bottom: 1px solid var(--border);
+        margin-bottom: 5rem;
+      }
+      .logo {
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--text-2);
+      }
+      .logo span {
+        color: var(--accent);
+      }
+      .badge {
+        font-family: var(--mono);
+        font-size: 0.7rem;
+        padding: 0.2rem 0.6rem;
+        border: 1px solid var(--border-2);
+        border-radius: 2rem;
+        color: var(--text-3);
+        letter-spacing: 0.06em;
+      }
+
+      /* ── Hero ────────────────────────────────────────────────── */
+      .hero {
+        margin-bottom: 6rem;
+      }
+      .hero__eyebrow {
+        font-family: var(--mono);
+        font-size: 0.72rem;
+        color: var(--accent);
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        margin-bottom: 1.2rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+      .hero__eyebrow::before {
+        content: "";
+        display: block;
+        width: 2.2rem;
+        height: 1px;
+        background: var(--accent);
+      }
+      .hero__title {
+        font-size: clamp(2.5rem, 6vw, 5rem);
+        font-weight: 800;
+        line-height: 1.1;
+        letter-spacing: -0.03em;
+        margin-bottom: 1.8rem;
+      }
+      .hero__title em {
+        font-style: normal;
+        color: var(--accent);
+      }
+      .hero__desc {
+        font-size: 1.05rem;
+        color: var(--text-2);
+        max-width: 58ch;
+        line-height: 1.75;
+        margin-bottom: 2rem;
+      }
+      .hero__cta {
+        display: flex;
+        gap: 0.8rem;
+        flex-wrap: wrap;
+      }
+
+      /* ── Buttons ─────────────────────────────────────────────── */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.45rem;
+        font-family: var(--sans);
+        font-size: 0.82rem;
+        font-weight: 600;
+        letter-spacing: 0.01em;
+        padding: 0.65rem 1.3rem;
+        border-radius: var(--radius);
+        border: 1px solid transparent;
+        cursor: pointer;
+        transition:
+          background 0.15s,
+          color 0.15s,
+          border-color 0.15s,
+          box-shadow 0.15s,
+          transform 0.15s;
+        white-space: nowrap;
+        text-decoration: none;
+      }
+      .btn:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px;
+      }
+      .btn--primary {
+        background: var(--accent);
+        color: #0b0c0f;
+        border-color: var(--accent);
+      }
+      .btn--primary:hover {
+        background: #eeff7a;
+        box-shadow: 0 0 0 4px var(--accent-dim);
+        transform: translateY(-1px);
+      }
+      .btn--ghost {
+        background: transparent;
+        color: var(--text-2);
+        border-color: var(--border);
+      }
+      .btn--ghost:hover {
+        background: var(--surface-2);
+        color: var(--text);
+        border-color: var(--border-2);
+      }
+
+      /* ── Section ─────────────────────────────────────────────── */
+      .section {
+        margin-bottom: 5rem;
+      }
+      .section__header {
+        display: flex;
+        align-items: baseline;
+        gap: 1rem;
+        margin-bottom: 1.8rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid var(--border);
+      }
+      .section__title {
+        font-size: 1.1rem;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+      }
+      .section__num {
+        font-family: var(--mono);
+        font-size: 0.68rem;
+        color: var(--text-3);
+      }
+
+      /* ── Feature Grid ────────────────────────────────────────── */
+      .feature-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(22rem, 1fr));
+        gap: 1rem;
+      }
+      .feature-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 1.6rem;
+        transition: border-color 0.2s;
+      }
+      .feature-card:hover {
+        border-color: var(--border-2);
+      }
+      .feature-card__icon {
+        width: 2.8rem;
+        height: 2.8rem;
+        border-radius: 0.5rem;
+        background: var(--accent-dim);
+        border: 1px solid var(--accent);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.3rem;
+        margin-bottom: 1rem;
+      }
+      .feature-card__title {
+        font-size: 0.95rem;
+        font-weight: 700;
+        margin-bottom: 0.6rem;
+        color: var(--text);
+      }
+      .feature-card__desc {
+        font-size: 0.82rem;
+        color: var(--text-2);
+        line-height: 1.7;
+      }
+
+      /* ── Architecture Diagram ────────────────────────────────── */
+      .arch-diagram {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 2rem;
+        margin-bottom: 2rem;
+      }
+      .arch-row {
+        display: flex;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .arch-row:last-child {
+        margin-bottom: 0;
+      }
+      .arch-box {
+        flex: 1;
+        min-width: 12rem;
+        background: var(--surface-2);
+        border: 1px solid var(--border-2);
+        border-radius: 0.4rem;
+        padding: 1rem;
+      }
+      .arch-box__label {
+        font-family: var(--mono);
+        font-size: 0.68rem;
+        color: var(--text-3);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        margin-bottom: 0.4rem;
+      }
+      .arch-box__title {
+        font-size: 0.88rem;
+        font-weight: 600;
+        color: var(--text);
+        margin-bottom: 0.3rem;
+      }
+      .arch-box__desc {
+        font-size: 0.76rem;
+        color: var(--text-2);
+        line-height: 1.6;
+      }
+      .arch-arrow {
+        font-size: 1.4rem;
+        color: var(--accent);
+        flex-shrink: 0;
+      }
+
+      /* ── Code Block ──────────────────────────────────────────── */
+      pre {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 1.4rem 1.6rem;
+        overflow-x: auto;
+        font-family: var(--mono);
+        font-size: 0.76rem;
+        line-height: 1.8;
+        color: var(--text-2);
+        margin-bottom: 1.5rem;
+      }
+      .token-kw {
+        color: #c792ea;
+      }
+      .token-fn {
+        color: #82aaff;
+      }
+      .token-str {
+        color: #c3e88d;
+      }
+      .token-cm {
+        color: var(--text-3);
+        font-style: italic;
+      }
+      .token-num {
+        color: #f78c6c;
+      }
+      .token-var {
+        color: var(--accent);
+      }
+
+      /* ── Tech Stack ──────────────────────────────────────────── */
+      .tech-stack {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6rem;
+      }
+      .tech-badge {
+        font-family: var(--mono);
+        font-size: 0.7rem;
+        padding: 0.35rem 0.7rem;
+        background: var(--surface-2);
+        border: 1px solid var(--border);
+        border-radius: 0.3rem;
+        color: var(--text-2);
+      }
+
+      /* ── Stats Grid ──────────────────────────────────────────── */
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+        gap: 1rem;
+        margin-bottom: 2rem;
+      }
+      .stat-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 1.2rem;
+        text-align: center;
+      }
+      .stat-card__value {
+        font-size: 2rem;
+        font-weight: 800;
+        color: var(--accent);
+        margin-bottom: 0.3rem;
+      }
+      .stat-card__label {
+        font-family: var(--mono);
+        font-size: 0.7rem;
+        color: var(--text-3);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      /* ── Screenshot Placeholder ──────────────────────────────── */
+      .screenshot-placeholder {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 3rem;
+        text-align: center;
+        margin-bottom: 2rem;
+      }
+      .screenshot-placeholder__icon {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+        opacity: 0.3;
+      }
+      .screenshot-placeholder__text {
+        font-family: var(--mono);
+        font-size: 0.76rem;
+        color: var(--text-3);
+      }
+
+      /* ── Footer ──────────────────────────────────────────────── */
+      .site-footer {
+        border-top: 1px solid var(--border);
+        padding: 2rem 0;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+      .site-footer p {
+        font-family: var(--mono);
+        font-size: 0.7rem;
+        color: var(--text-3);
+        line-height: 1.7;
+      }
+
+      /* ── Page reveal ─────────────────────────────────────────── */
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(1.2rem);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .hero {
+        animation: fadeUp 0.6s var(--ease-out-expo) both;
+      }
+      .section {
+        animation: fadeUp 0.6s var(--ease-out-expo) both;
+      }
+      .section:nth-child(2) {
+        animation-delay: 0.05s;
+      }
+      .section:nth-child(3) {
+        animation-delay: 0.1s;
+      }
+      .section:nth-child(4) {
+        animation-delay: 0.15s;
+      }
+      .section:nth-child(5) {
+        animation-delay: 0.2s;
+      }
+      .section:nth-child(6) {
+        animation-delay: 0.25s;
+      }
+      .section:nth-child(7) {
+        animation-delay: 0.3s;
+      }
+    </style>
   </head>
   <body>
-    <div id="app"></div>
+    <div class="page">
+      <!-- ── HEADER ──────────────────────────────────────────── -->
+      <header class="site-header">
+        <p class="logo">Pure<span>UI</span> Projects</p>
+        <span class="badge">Project 2 · State Architecture</span>
+      </header>
 
-    <!-- App Form Modal -->
-    <div class="modal" id="appFormModal" aria-hidden="true">
-      <div class="modal__overlay"></div>
-      <div
-        class="modal__dialog"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="appFormModalTitle"
-      >
-        <button class="modal__close" aria-label="Close modal">×</button>
-        <div class="modal__content">
-          <h2 class="modal__title" id="appFormModalTitle">Application Form</h2>
-          <div id="app-form-modal-content"></div>
+      <!-- ── HERO ────────────────────────────────────────────── -->
+      <section class="hero">
+        <p class="hero__eyebrow">Application Architecture Demo</p>
+        <h1 class="hero__title">Job Application<br /><em>Tracker</em></h1>
+        <p class="hero__desc">
+          A state-driven, single-user productivity application demonstrating
+          centralized state management, reducers, selectors, hash-based routing,
+          and localStorage persistence — all built in vanilla JavaScript.
+        </p>
+        <div class="hero__cta">
+          <a class="btn btn--primary" href="./demo/index.html"
+            >Launch Application →</a
+          >
+          <a
+            class="btn btn--ghost"
+            href="https://github.com/mariuszanou/job-tracker"
+            target="_blank"
+            >View on GitHub</a
+          >
         </div>
-      </div>
-    </div>
+      </section>
 
-    <!-- Delete Confirm Modal -->
-    <div class="modal" id="confirmDeleteModal" aria-hidden="true">
-      <div class="modal__overlay"></div>
-      <div
-        class="modal__dialog"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="confirmDeleteModalTitle"
-      >
-        <button class="modal__close" aria-label="Close modal">×</button>
-        <div class="modal__content">
-          <h2 class="modal__title" id="confirmDeleteModalTitle">
-            Delete Application
-          </h2>
-          <div id="confirm-delete-modal-content"></div>
+      <!-- ── OVERVIEW ────────────────────────────────────────── -->
+      <section class="section">
+        <div class="section__header">
+          <span class="section__num">01</span>
+          <h2 class="section__title">Project Overview</h2>
         </div>
-      </div>
-    </div>
 
-    <script type="module" src="./main.js"></script>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-card__value">~1,200</div>
+            <div class="stat-card__label">Lines of Code</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card__value">0</div>
+            <div class="stat-card__label">Framework Dependencies</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card__value">5</div>
+            <div class="stat-card__label">Core Modules</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card__value">100%</div>
+            <div class="stat-card__label">Vanilla JavaScript</div>
+          </div>
+        </div>
+
+        <p
+          style="
+            font-size: 0.88rem;
+            color: var(--text-2);
+            margin-bottom: 1.4rem;
+            max-width: 68ch;
+            line-height: 1.75;
+          "
+        >
+          This application is intentionally
+          <strong style="color: var(--text)">applicant-facing</strong> —
+          designed for a single user to track their own job applications through
+          different stages of the hiring process. It focuses on demonstrating
+          <strong style="color: var(--text)"
+            >application-level engineering</strong
+          >
+          rather than UI component showcases.
+        </p>
+
+        <div class="feature-grid">
+          <div class="feature-card">
+            <div class="feature-card__icon">⚡</div>
+            <h3 class="feature-card__title">State-Driven Architecture</h3>
+            <p class="feature-card__desc">
+              Centralized store as single source of truth. All UI updates flow
+              through explicit actions and predictable reducers.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-card__icon">🔄</div>
+            <h3 class="feature-card__title">Redux-like Store</h3>
+            <p class="feature-card__desc">
+              Custom store implementation with getState(), dispatch(), and
+              subscribe(). Supports middleware and enhancers.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-card__icon">🗂️</div>
+            <h3 class="feature-card__title">Normalized State</h3>
+            <p class="feature-card__desc">
+              Entities stored in byId/allIds structure. Makes updates
+              predictable and scales cleanly as features grow.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-card__icon">🧭</div>
+            <h3 class="feature-card__title">Hash-Based Routing</h3>
+            <p class="feature-card__desc">
+              Route changes dispatch actions to update state. No server config
+              needed, navigation stays aligned with state flow.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-card__icon">💾</div>
+            <h3 class="feature-card__title">localStorage Persistence</h3>
+            <p class="feature-card__desc">
+              Debounced saves to localStorage. Hydrates state on load with
+              version checking and graceful fallback.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-card__icon">🎨</div>
+            <h3 class="feature-card__title">PureUI Integration</h3>
+            <p class="feature-card__desc">
+              Reuses Modal and Toast components from Project 1, demonstrating
+              cross-project component library usage.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── ARCHITECTURE ────────────────────────────────────── -->
+      <section class="section">
+        <div class="section__header">
+          <span class="section__num">02</span>
+          <h2 class="section__title">State Flow Architecture</h2>
+        </div>
+
+        <p
+          style="
+            font-size: 0.88rem;
+            color: var(--text-2);
+            margin-bottom: 2rem;
+            max-width: 68ch;
+            line-height: 1.75;
+          "
+        >
+          The application follows a
+          <strong style="color: var(--text)">unidirectional data flow</strong>
+          pattern. User interactions dispatch actions, reducers compute next
+          state, and the UI re-renders from the updated state.
+        </p>
+
+        <div class="arch-diagram">
+          <div class="arch-row">
+            <div class="arch-box">
+              <div class="arch-box__label">User Interaction</div>
+              <div class="arch-box__title">Click, Type, Submit</div>
+              <div class="arch-box__desc">
+                User interacts with UI elements (buttons, forms, links)
+              </div>
+            </div>
+            <span class="arch-arrow">→</span>
+            <div class="arch-box">
+              <div class="arch-box__label">Action Dispatch</div>
+              <div class="arch-box__title">store.dispatch(action)</div>
+              <div class="arch-box__desc">
+                Action object with type and payload sent to store
+              </div>
+            </div>
+          </div>
+
+          <div class="arch-row">
+            <div class="arch-box">
+              <div class="arch-box__label">Reducer Logic</div>
+              <div class="arch-box__title">Pure Function</div>
+              <div class="arch-box__desc">
+                Computes next state based on current state + action
+              </div>
+            </div>
+            <span class="arch-arrow">→</span>
+            <div class="arch-box">
+              <div class="arch-box__label">State Update</div>
+              <div class="arch-box__title">New State Object</div>
+              <div class="arch-box__desc">
+                Immutable state update, old state preserved
+              </div>
+            </div>
+          </div>
+
+          <div class="arch-row">
+            <div class="arch-box">
+              <div class="arch-box__label">Subscribers Notified</div>
+              <div class="arch-box__title">Render Function</div>
+              <div class="arch-box__desc">
+                Store calls all subscribed listeners
+              </div>
+            </div>
+            <span class="arch-arrow">→</span>
+            <div class="arch-box">
+              <div class="arch-box__label">UI Re-render</div>
+              <div class="arch-box__title">DOM Update</div>
+              <div class="arch-box__desc">
+                UI rebuilds from new state, cycle repeats
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── STATE SHAPE ─────────────────────────────────────── -->
+      <section class="section">
+        <div class="section__header">
+          <span class="section__num">03</span>
+          <h2 class="section__title">State Shape</h2>
+        </div>
+
+        <p
+          style="
+            font-size: 0.88rem;
+            color: var(--text-2);
+            margin-bottom: 1.4rem;
+            max-width: 68ch;
+            line-height: 1.75;
+          "
+        >
+          State is organized into three top-level slices:
+          <code
+            style="
+              font-family: var(--mono);
+              color: var(--accent);
+              font-size: 0.82rem;
+            "
+            >meta</code
+          >
+          (persistence metadata),
+          <code
+            style="
+              font-family: var(--mono);
+              color: var(--accent);
+              font-size: 0.82rem;
+            "
+            >ui</code
+          >
+          (interface state), and
+          <code
+            style="
+              font-family: var(--mono);
+              color: var(--accent);
+              font-size: 0.82rem;
+            "
+            >entities</code
+          >
+          (domain data).
+        </p>
+
+        <pre><span class="token-cm">// Complete application state tree</span>
+{
+  <span class="token-var">meta</span>: {
+    version: <span class="token-num">1</span>,
+    lastSavedAt: <span class="token-num">0</span>
+  },
+
+  <span class="token-var">ui</span>: {
+    route: {
+      name: <span class="token-str">"applications"</span>,
+      params: {}
+    },
+    modals: {
+      appFormOpen: <span class="token-kw">false</span>,
+      confirmDeleteOpen: <span class="token-kw">false</span>
+    },
+    selection: {
+      activeApplicationId: <span class="token-kw">null</span>
+    },
+    filters: {
+      query: <span class="token-str">""</span>,
+      status: <span class="token-str">"all"</span>
+    },
+    sort: {
+      key: <span class="token-str">"updatedAt"</span>,
+      dir: <span class="token-str">"desc"</span>
+    }
+  },
+
+  <span class="token-var">entities</span>: {
+    applications: {
+      byId: {},       <span class="token-cm">// normalized entity map</span>
+      allIds: []      <span class="token-cm">// ordered IDs</span>
+    }
+  }
+}</pre>
+      </section>
+
+      <!-- ── CORE FEATURES ───────────────────────────────────── -->
+      <section class="section">
+        <div class="section__header">
+          <span class="section__num">04</span>
+          <h2 class="section__title">Core Features</h2>
+        </div>
+
+        <div class="feature-grid">
+          <div class="feature-card">
+            <div class="feature-card__icon">➕</div>
+            <h3 class="feature-card__title">Add Applications</h3>
+            <p class="feature-card__desc">
+              Modal-based form with validation: required fields, URL format
+              checking, applied date logic, and field-level error feedback.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-card__icon">✏️</div>
+            <h3 class="feature-card__title">Edit Applications</h3>
+            <p class="feature-card__desc">
+              Same form component handles both add and edit modes. Pre-fills
+              existing data, validates on submit, updates via action dispatch.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-card__icon">🗑️</div>
+            <h3 class="feature-card__title">Delete with Confirmation</h3>
+            <p class="feature-card__desc">
+              Confirmation modal prevents accidental deletion. Includes company
+              + role in prompt. Toast notification on success.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-card__icon">🔍</div>
+            <h3 class="feature-card__title">Search & Filter</h3>
+            <p class="feature-card__desc">
+              Real-time text search across company and role fields. Status
+              filter (all, wishlist, applied, interview, offer, rejected).
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-card__icon">⬆️</div>
+            <h3 class="feature-card__title">Sort Options</h3>
+            <p class="feature-card__desc">
+              Sort by company name, status, or last updated. Toggle
+              ascending/descending order. State persists across sessions.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-card__icon">📄</div>
+            <h3 class="feature-card__title">Detail View</h3>
+            <p class="feature-card__desc">
+              Dedicated route for each application (#/applications/:id). Shows
+              full details, notes, timestamps. Edit/delete actions available.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── TECH STACK ──────────────────────────────────────── -->
+      <section class="section">
+        <div class="section__header">
+          <span class="section__num">05</span>
+          <h2 class="section__title">Tech Stack</h2>
+        </div>
+
+        <p
+          style="
+            font-size: 0.88rem;
+            color: var(--text-2);
+            margin-bottom: 1.4rem;
+            max-width: 68ch;
+            line-height: 1.75;
+          "
+        >
+          Built with
+          <strong style="color: var(--text)">zero framework dependencies</strong
+          >. All patterns implemented from scratch to demonstrate core
+          application mechanics.
+        </p>
+
+        <div class="tech-stack">
+          <span class="tech-badge">HTML5</span>
+          <span class="tech-badge">CSS3 (Custom Properties)</span>
+          <span class="tech-badge">JavaScript (ES6+ Modules)</span>
+          <span class="tech-badge">localStorage API</span>
+          <span class="tech-badge">Hash Routing</span>
+          <span class="tech-badge">Custom Store (Redux-like)</span>
+          <span class="tech-badge">Reducers</span>
+          <span class="tech-badge">Selectors</span>
+          <span class="tech-badge">Middleware</span>
+          <span class="tech-badge">PureUI Components</span>
+        </div>
+      </section>
+
+      <!-- ── CODE EXAMPLE ────────────────────────────────────── -->
+      <section class="section">
+        <div class="section__header">
+          <span class="section__num">06</span>
+          <h2 class="section__title">Code Examples</h2>
+        </div>
+
+        <h3
+          style="
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+            color: var(--text);
+          "
+        >
+          Action Creator
+        </h3>
+        <pre><span class="token-cm">// src/state/actions.js</span>
+<span class="token-kw">export function</span> <span class="token-fn">addApplication</span>(data) {
+  <span class="token-kw">const</span> now = Date.<span class="token-fn">now</span>();
+
+  <span class="token-kw">const</span> application = {
+    id: <span class="token-fn">createId</span>(<span class="token-str">"app"</span>),
+    company: data.company?.<span class="token-fn">trim</span>() || <span class="token-str">""</span>,
+    role: data.role?.<span class="token-fn">trim</span>() || <span class="token-str">""</span>,
+    status: data.status || <span class="token-str">"wishlist"</span>,
+    url: data.url?.<span class="token-fn">trim</span>() || <span class="token-str">""</span>,
+    location: data.location?.<span class="token-fn">trim</span>() || <span class="token-str">""</span>,
+    appliedDate: data.appliedDate || <span class="token-str">""</span>,
+    notes: data.notes?.<span class="token-fn">trim</span>() || <span class="token-str">""</span>,
+    createdAt: now,
+    updatedAt: now,
+  };
+
+  <span class="token-kw">return</span> {
+    type: ActionTypes.<span class="token-var">APP_ADD</span>,
+    payload: { application },
+  };
+}</pre>
+
+        <h3
+          style="
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+            margin-top: 2rem;
+            color: var(--text);
+          "
+        >
+          Reducer
+        </h3>
+        <pre><span class="token-cm">// src/state/reducers/applicationsReducer.js</span>
+<span class="token-kw">function</span> <span class="token-fn">applicationsReducer</span>(state, action) {
+  <span class="token-kw">switch</span> (action.type) {
+    <span class="token-kw">case</span> ActionTypes.<span class="token-var">APP_ADD</span>: {
+      <span class="token-kw">const</span> application = action.payload.application;
+
+      <span class="token-kw">return</span> {
+        ...state,
+        byId: {
+          ...state.byId,
+          [application.id]: application,
+        },
+        allIds: [...state.allIds, application.id],
+      };
+    }
+
+    <span class="token-kw">case</span> ActionTypes.<span class="token-var">APP_DELETE</span>: {
+      <span class="token-kw">const</span> { id } = action.payload;
+      <span class="token-kw">const</span> nextById = { ...state.byId };
+      <span class="token-kw">delete</span> nextById[id];
+
+      <span class="token-kw">return</span> {
+        ...state,
+        byId: nextById,
+        allIds: state.allIds.<span class="token-fn">filter</span>(appId => appId !== id),
+      };
+    }
+
+    <span class="token-kw">default</span>:
+      <span class="token-kw">return</span> state;
+  }
+}</pre>
+
+        <h3
+          style="
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+            margin-top: 2rem;
+            color: var(--text);
+          "
+        >
+          Selector
+        </h3>
+        <pre><span class="token-cm">// src/state/selectors/applications.js</span>
+<span class="token-kw">export function</span> <span class="token-fn">selectVisibleApplications</span>(state) {
+  <span class="token-kw">const</span> apps = [...<span class="token-fn">selectFilteredApplications</span>(state)];
+  <span class="token-kw">const</span> { key, dir } = state.ui.sort;
+
+  apps.<span class="token-fn">sort</span>((a, b) => {
+    <span class="token-kw">switch</span> (key) {
+      <span class="token-kw">case</span> <span class="token-str">"company"</span>:
+        <span class="token-kw">return</span> <span class="token-fn">compareValues</span>(a.company, b.company, dir);
+      <span class="token-kw">case</span> <span class="token-str">"status"</span>:
+        <span class="token-kw">return</span> <span class="token-fn">compareValues</span>(a.status, b.status, dir);
+      <span class="token-kw">case</span> <span class="token-str">"updatedAt"</span>:
+      <span class="token-kw">default</span>:
+        <span class="token-kw">return</span> <span class="token-fn">compareValues</span>(a.updatedAt, b.updatedAt, dir);
+    }
+  });
+
+  <span class="token-kw">return</span> apps;
+}</pre>
+      </section>
+
+      <!-- ── WHAT THIS DEMONSTRATES ──────────────────────────── -->
+      <section class="section">
+        <div class="section__header">
+          <span class="section__num">07</span>
+          <h2 class="section__title">What This Project Demonstrates</h2>
+        </div>
+
+        <div class="feature-grid">
+          <div class="feature-card">
+            <h3 class="feature-card__title">State Management</h3>
+            <p class="feature-card__desc">
+              Centralized store, action creators, reducers, and subscriber
+              pattern — the foundation of any state-driven application.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <h3 class="feature-card__title">Normalized Data</h3>
+            <p class="feature-card__desc">
+              byId/allIds pattern for entity storage. Makes updates O(1), avoids
+              nested data duplication, scales cleanly.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <h3 class="feature-card__title">Derived State</h3>
+            <p class="feature-card__desc">
+              Selectors compute filtered, sorted, and aggregated views. Keeps
+              reducers simple, UI logic out of components.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <h3 class="feature-card__title">Routing Integration</h3>
+            <p class="feature-card__desc">
+              Route changes dispatch actions. State updates drive navigation.
+              Keeps routing aligned with state-driven flow.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <h3 class="feature-card__title">Persistence Layer</h3>
+            <p class="feature-card__desc">
+              localStorage save/load with versioning, debouncing, and graceful
+              fallback. Hydrates state on app load.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <h3 class="feature-card__title">Component Reuse</h3>
+            <p class="feature-card__desc">
+              PureUI Modal and Toast components integrated seamlessly.
+              Demonstrates cross-project library usage.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <h3 class="feature-card__title">Form Validation</h3>
+            <p class="feature-card__desc">
+              Client-side validation with field-level errors, focus management,
+              and accessible feedback. Prevents invalid state.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <h3 class="feature-card__title">CRUD Workflows</h3>
+            <p class="feature-card__desc">
+              Complete Create, Read, Update, Delete flows with confirmation
+              dialogs, optimistic updates, and toast notifications.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── FOOTER ──────────────────────────────────────────── -->
+      <footer class="site-footer">
+        <p>
+          <strong style="color: var(--text-2)"
+            >Project 2: Job Application Tracker</strong
+          >
+          — A state-driven application demonstrating centralized state
+          management, reducers, selectors, routing, persistence, and reusable UI
+          integration in vanilla JavaScript.
+        </p>
+        <p>
+          Built by Marius Zanou as part of a portfolio project series. Project 1
+          (PureUI) focused on component architecture; Project 2 focuses on
+          application architecture. Both projects complement each other to
+          demonstrate full-stack frontend engineering skills.
+        </p>
+        <p>
+          <a
+            href="./../../pureui/demo/index.html"
+            style="color: var(--accent); text-decoration: none"
+            >← Back to PureUI (Project 1)</a
+          >
+        </p>
+      </footer>
+    </div>
   </body>
 </html>

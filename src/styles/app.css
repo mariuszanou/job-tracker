@@ -1,4 +1,4 @@
-.app-shell {
+/* .app-shell {
   max-width: 960px;
   margin: 0 auto;
   padding: 32px 20px 48px;
@@ -285,4 +285,466 @@
 .textarea.input--error {
   border-color: #d92d20;
   outline: none;
+} */
+
+/* ══════════════════════════════════════════════════════════
+   App Styles — Job Application Tracker
+   Application-Specific Components & Views
+   ══════════════════════════════════════════════════════════ */
+
+/* ── App Shell ───────────────────────────────────────────── */
+#app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-shell {
+  flex: 1;
+  max-width: 80rem;
+  width: 100%;
+  margin: 0 auto;
+  padding: 2rem;
+  animation: slideUp 0.4s var(--ease-out-expo);
+}
+
+@media (max-width: 768px) {
+  .app-shell {
+    padding: 1rem;
+  }
+}
+
+/* ── Page Header ─────────────────────────────────────────── */
+.page-header {
+  margin-bottom: 2rem;
+}
+
+.page-title {
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  margin-bottom: 0.4rem;
+  color: var(--text);
+}
+
+.page-subtitle {
+  font-size: 1rem;
+  color: var(--text-2);
+  line-height: 1.6;
+}
+
+/* ── Summary Bar ─────────────────────────────────────────── */
+.summary-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 1.5rem;
+  padding: 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.summary-pill {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--text-3);
+  padding: 0.35rem 0.75rem;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+}
+
+.summary-pill:first-child {
+  color: var(--accent);
+  background: var(--accent-dim);
+  border-color: var(--accent);
+}
+
+/* ── Filters Bar ─────────────────────────────────────────── */
+.filters-bar {
+  display: grid;
+  grid-template-columns: 1fr auto auto auto auto;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+  padding: 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+@media (max-width: 1024px) {
+  .filters-bar {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1024px) {
+  .filters-bar {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .filters-bar .input {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ── Applications Grid ───────────────────────────────────── */
+.applications-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(22rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+@media (max-width: 768px) {
+  .applications-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Application Card ────────────────────────────────────── */
+.application-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1.2rem;
+
+  text-align: left;
+  cursor: pointer;
+
+  transition:
+    border-color var(--transition-base),
+    transform var(--transition-base),
+    box-shadow var(--transition-base);
+}
+
+.application-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+.application-card:active {
+  transform: translateY(0);
+}
+
+.application-card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.application-card__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.8rem;
+}
+
+.application-card__company {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.3;
+  margin: 0;
+  flex: 1;
+}
+
+.application-card__role {
+  font-size: 0.9rem;
+  color: var(--text-2);
+  line-height: 1.4;
+  margin: 0;
+}
+
+.application-card__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-3);
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.application-card__meta span {
+  display: block;
+}
+
+/* ── Empty State ─────────────────────────────────────────── */
+.empty-state {
+  text-align: center;
+  padding: 4rem 2rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.empty-state h2 {
+  font-size: 1.5rem;
+  color: var(--text);
+  margin-bottom: 0.75rem;
+}
+
+.empty-state p {
+  font-size: 1rem;
+  color: var(--text-2);
+  line-height: 1.6;
+  max-width: 42ch;
+  margin: 0 auto;
+}
+
+/* ── Application Detail View ─────────────────────────────── */
+.view--detail {
+  max-width: 56rem;
+}
+
+.view--detail .page-header {
+  margin-top: 1.5rem;
+}
+
+.view--detail .status-badge {
+  margin-bottom: 1rem;
+}
+
+.detail-actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 2rem;
+}
+
+/* ── Detail Card ─────────────────────────────────────────── */
+.detail-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.detail-card h2 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 1.2rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.detail-card p {
+  font-size: 0.9rem;
+  color: var(--text-2);
+  line-height: 1.7;
+  white-space: pre-wrap;
+}
+
+/* ── Detail Row ──────────────────────────────────────────── */
+.detail-row {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.detail-row:last-child {
+  border-bottom: none;
+}
+
+.detail-row__label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  min-width: 10rem;
+  flex-shrink: 0;
+}
+
+.detail-row__value {
+  font-size: 0.9rem;
+  color: var(--text);
+  flex: 1;
+  word-break: break-word;
+}
+
+.detail-link {
+  color: var(--accent);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+  word-break: break-all;
+}
+
+.detail-link:hover {
+  color: #eeff7a;
+  text-decoration: underline;
+}
+
+/* ── Modal Form Styles ───────────────────────────────────── */
+.app-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.app-form h2 {
+  font-size: 1.3rem;
+  margin-bottom: 0.5rem;
+}
+
+.app-form .input,
+.app-form .select,
+.app-form .textarea {
+  margin-bottom: 0;
+}
+
+.form-actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-top: 0.5rem;
+}
+
+/* ── Confirm Delete Modal ────────────────────────────────── */
+.confirm-delete {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.confirm-delete p {
+  font-size: 1rem;
+  color: var(--text-2);
+  line-height: 1.6;
+}
+
+/* ── Responsive Design ───────────────────────────────────── */
+@media (max-width: 640px) {
+  .page-title {
+    font-size: 1.5rem;
+  }
+
+  .page-subtitle {
+    font-size: 0.9rem;
+  }
+
+  .summary-bar {
+    padding: 0.75rem;
+  }
+
+  .filters-bar {
+    padding: 0.75rem;
+    gap: 0.5rem;
+  }
+
+  .application-card {
+    padding: 1rem;
+  }
+
+  .detail-row {
+    flex-direction: column;
+    gap: 0.25rem;
+    align-items: flex-start;
+  }
+
+  .detail-row__label {
+    min-width: auto;
+  }
+
+  .detail-actions {
+    flex-direction: column;
+  }
+
+  .detail-actions .button {
+    width: 100%;
+  }
+
+  .form-actions {
+    flex-direction: column;
+  }
+
+  .form-actions .button {
+    width: 100%;
+  }
+}
+
+/* ── Focus Styles ────────────────────────────────────────── */
+*:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Remove default focus styles */
+*:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* ── Print Styles ────────────────────────────────────────── */
+@media print {
+  .filters-bar,
+  .detail-actions,
+  .button {
+    display: none !important;
+  }
+
+  .app-shell {
+    padding: 0;
+  }
+
+  .application-card,
+  .detail-card {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
+
+/* ── High Contrast Mode ──────────────────────────────────── */
+@media (prefers-contrast: high) {
+  .application-card:hover {
+    border-width: 2px;
+  }
+
+  .status-badge {
+    border-width: 2px;
+  }
+
+  .button:focus-visible {
+    outline-width: 3px;
+  }
+}
+
+/* ── Reduced Motion ──────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .application-card:hover {
+    transform: none;
+  }
+
+  .button:hover {
+    transform: none;
+  }
+}
+
+/* ── Dark Mode Override (if system prefers light) ────────── */
+@media (prefers-color-scheme: light) {
+  /* This app intentionally stays dark themed */
+  /* Users on light mode systems still see dark theme */
+  /* No overrides needed - dark is the default */
 }
